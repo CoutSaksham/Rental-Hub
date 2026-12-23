@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Unavailable inventory items" %>
+
+<h1>Unavailable inventory items</h1>
+
+<div id="unavailable_inventory_items">
+  <% @unavailable_inventory_items.each do |unavailable_inventory_item| %>
+    <%= render unavailable_inventory_item %>
+    <p>
+      <%= link_to "Show this unavailable inventory item", unavailable_inventory_item %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New unavailable inventory item", new_unavailable_inventory_item_path %>

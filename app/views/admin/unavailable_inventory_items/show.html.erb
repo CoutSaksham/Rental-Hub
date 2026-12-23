@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @unavailable_inventory_item %>
+
+<div>
+  <%= link_to "Edit this unavailable inventory item", edit_unavailable_inventory_item_path(@unavailable_inventory_item) %> |
+  <%= link_to "Back to unavailable inventory items", unavailable_inventory_items_path %>
+
+  <%= button_to "Destroy this unavailable inventory item", @unavailable_inventory_item, method: :delete %>
+</div>

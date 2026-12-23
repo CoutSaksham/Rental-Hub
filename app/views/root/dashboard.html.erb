@@ -7,7 +7,8 @@
         <%= button_to "Sign in", new_user_session_path %>
       <%end%>
       <% if @user && @user.admin? %>
-        <%= button_to "Locations", admin_locations_path, method: :get %>
-        <%= button_to "Equipments", admin_equipment_index_path, method: :get %>
+        <%= link_to "Locations", admin_locations_path %>
+        <%= link_to "Equipments", admin_equipment_index_path %>
+        <%= link_to "Inventory", admin_inventories_path %>
       <% end %>
 </div>

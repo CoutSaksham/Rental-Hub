@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+<% if alert.present? %>
+  <p style="color: red"><%= alert %></p>
+<% end %>
+
+<% content_for :title, "Inventories" %>
+
+<h1>Inventories</h1>
+
+<div id="inventories">
+  <% @inventories.each do |inventory| %>
+    <%= render inventory %>
+    <%= "Status: #{inventory.current_status}" %>
+    <p>
+      <%= link_to "Show this inventory", [:admin, inventory] %>
+    </p>
+    <details>
+      <summary>Set under maintainance</summary>
+
+      <%= form_with model: [ :admin, UnavailableInventoryItem.new ] do |form| %>
+        <%= form.hidden_field :inventory_id, value: inventory.id %>
+        <%= form.hidden_field :status, value: "under_maintainance" %>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;">
+          <div>
+            <%= form.label :start, "From" %>
+            <%= form.datetime_field :start, required: true %>
+          </div>
+
+          <div>
+            <%= form.label :end, "To" %>
+            <%= form.datetime_field :end %>
+          </div>
+        </div>
+
+        <%= form.submit "Save unavailable period" %>
+      <% end %>
+    </details>
+  <% end %>
+</div>
+
+<%= link_to "New inventory item", new_admin_inventory_path %>

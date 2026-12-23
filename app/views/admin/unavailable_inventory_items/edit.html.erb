@@ -1,0 +1,12 @@
+<% content_for :title, "Editing unavailable inventory item" %>
+
+<h1>Editing unavailable inventory item</h1>
+
+<%= render "form", unavailable_inventory_item: @unavailable_inventory_item %>
+
+<br>
+
+<div>
+  <%= link_to "Show this unavailable inventory item", @unavailable_inventory_item %> |
+  <%= link_to "Back to unavailable inventory items", unavailable_inventory_items_path %>
+</div>

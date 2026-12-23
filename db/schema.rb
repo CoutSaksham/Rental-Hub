@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_110315) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_101513) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,6 +38,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110315) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "inventories", force: :cascade do |t|
+    t.bigint "location_id"
+    t.bigint "equipment_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["equipment_id"], name: "index_inventories_on_equipment_id"
+    t.index ["location_id"], name: "index_inventories_on_location_id"
+  end
+
   create_table "locations", force: :cascade do |t|
     t.time "opening_time"
     t.time "closing_time"
@@ -51,6 +60,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110315) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["key"], name: "index_settings_on_key", unique: true
+  end
+
+  create_table "unavailable_inventory_items", force: :cascade do |t|
+    t.bigint "inventory_id", null: false
+    t.datetime "start", null: false
+    t.datetime "end"
+    t.integer "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["inventory_id"], name: "index_unavailable_inventory_items_on_inventory_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -70,4 +89,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110315) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "inventories", "equipment"
+  add_foreign_key "inventories", "locations"
+  add_foreign_key "unavailable_inventory_items", "inventories"
 end

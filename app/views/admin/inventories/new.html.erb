@@ -1,0 +1,11 @@
+<% content_for :title, "New inventory" %>
+
+<h1>New inventory</h1>
+
+<%= render "form", inventory: @inventory, locations: @locations, equipments: @equipments %>
+
+<br>
+
+<div>
+  <%= link_to "Back to inventories", admin_inventories_path %>
+</div>
