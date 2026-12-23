@@ -7,6 +7,8 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "index"
+    resources :unavailable_inventory_items
+    resources :inventories
     resources :equipment
     resources :locations do
       member do 

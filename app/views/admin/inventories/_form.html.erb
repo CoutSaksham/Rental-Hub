@@ -1,0 +1,42 @@
+<%= form_with(model: [:admin, inventory]) do |form| %>
+  <% if inventory.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(inventory.errors.count, "error") %> prohibited this inventory from being saved:</h2>
+
+      <ul>
+        <% inventory.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% location_options = locations.map do |location|
+    address = location.address
+    address_label = [
+      address&.address_line_1,
+      address&.address_line_2,
+      address&.city,
+      address&.state,
+      address&.postal_code,
+      address&.country
+    ].compact_blank.join(", ")
+    [address_label, location.id]
+  end %>
+
+  <% equipment_options = equipments.map { |equipment| [equipment.name, equipment.id] } %>
+
+  <div>
+    <%= form.label :location_id, style: "display: block" %>
+    <%= form.select :location_id, location_options, { include_blank: "Select a location" } %>
+  </div>
+
+  <div>
+    <%= form.label :equipment_id, style: "display: block" %>
+    <%= form.select :equipment_id, equipment_options, { include_blank: "Select an equipment" } %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

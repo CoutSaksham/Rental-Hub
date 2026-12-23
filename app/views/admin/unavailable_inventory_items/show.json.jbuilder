@@ -1,0 +1,1 @@
+json.partial! "unavailable_inventory_items/unavailable_inventory_item", unavailable_inventory_item: @unavailable_inventory_item

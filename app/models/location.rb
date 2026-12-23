@@ -1,6 +1,7 @@
 class Location < ApplicationRecord
   has_one :address, as: :addressable, dependent: :destroy
   accepts_nested_attributes_for :address
+  has_many :inventories
 
   validates :opening_time, :closing_time, presence: true
   validate :closing_time_not_earlier_that_opening_time
