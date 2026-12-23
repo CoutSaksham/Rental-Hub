@@ -8,5 +8,6 @@
       <%end%>
       <% if @user && @user.admin? %>
         <%= button_to "Locations", admin_locations_path, method: :get %>
+        <%= button_to "Equipments", admin_equipment_index_path, method: :get %>
       <% end %>
 </div>

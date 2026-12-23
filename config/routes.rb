@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  root "root#yo"
+  root "root#dashboard"
 
   devise_for :users, controllers: {
     registrations: "users/registrations"

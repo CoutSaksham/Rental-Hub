@@ -18,22 +18,22 @@
 
   <div>
     <%= form.label :price_per_day, style: "display: block" %>
-    <%= form.number_field :price_per_day %>
+    <%= form.number_field :price_per_day, min: 0 %>
   </div>
 
   <div>
     <%= form.label :category, style: "display: block" %>
-    <%= form.number_field :category %>
+    <%= form.select :category, Equipment.categories.keys %>
   </div>
 
   <div>
     <%= form.label :add_on, style: "display: block" %>
-    <%= form.number_field :add_on %>
+    <%= form.number_field :add_on, min: 0, step: 1%>
   </div>
 
   <div>
     <%= form.label :deposit, style: "display: block" %>
-    <%= form.number_field :deposit %>
+    <%= form.number_field :deposit, min: 0 %>
   </div>
 
   <div>

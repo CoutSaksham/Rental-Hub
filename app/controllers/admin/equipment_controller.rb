@@ -50,11 +50,18 @@ module Admin
 
     # DELETE /equipment/1 or /equipment/1.json
     def destroy
-      @equipment.destroy!
-
       respond_to do |format|
-        format.html { redirect_to admin_equipment_index_path, notice: "Equipment was successfully destroyed.", status: :see_other }
-        format.json { head :no_content }
+        if @equipment.destroy
+          format.html { redirect_to admin_equipment_index_path, notice: "Equipment was successfully destroyed.", status: :see_other }
+          format.json { head :no_content }
+        else
+          format.html do
+            redirect_to admin_equipment_index_path,
+              alert: @equipment.errors.full_messages.to_sentence,
+              status: :see_other
+          end
+          format.json { render json: @equipment.errors, status: :unprocessable_content }
+        end
       end
     end
 
