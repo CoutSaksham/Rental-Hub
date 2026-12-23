@@ -1,0 +1,42 @@
+<%= form_with(model: [:admin, equipment]) do |form| %>
+  <% if equipment.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(equipment.errors.count, "error") %> prohibited this equipment from being saved:</h2>
+
+      <ul>
+        <% equipment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :price_per_day, style: "display: block" %>
+    <%= form.number_field :price_per_day, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.label :category, style: "display: block" %>
+    <%= form.select :category, Equipment.categories.keys %>
+  </div>
+
+  <div>
+    <%= form.label :add_on, style: "display: block" %>
+    <%= form.number_field :add_on, min: 0, step: 1%>
+  </div>
+
+  <div>
+    <%= form.label :deposit, style: "display: block" %>
+    <%= form.number_field :deposit, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

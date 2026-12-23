@@ -1,7 +1,6 @@
 class RootController < ApplicationController
-
-  def yo
+  def dashboard
     @user = current_user
+    @session_info = session.to_h
   end
-
 end

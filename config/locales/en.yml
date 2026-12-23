@@ -29,3 +29,5 @@
 
 en:
   hello: "Hello world"
+  flash:
+    access_denied: "एडमिन के पहुँच बा? दुआ चाटत मरब, त धरती चाटत।"
