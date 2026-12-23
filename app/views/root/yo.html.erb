@@ -1,5 +1,12 @@
+<%= render 'notice' %>
+
 <h2> <%= @user ? @user.email : "User not logged in" %> </h2>
 <div><% if @user %>
         <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+     <% else %>
+        <%= button_to "Sign in", new_user_session_path %>
       <%end%>
+      <% if @user && @user.admin? %>
+        <%= button_to "Locations", admin_locations_path, method: :get %>
+      <% end %>
 </div>

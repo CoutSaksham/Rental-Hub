@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @equipment %>
+
+<div>
+  <%= link_to "Edit this equipment", edit_admin_equipment_path(@equipment) %> |
+  <%= link_to "Back to equipment", admin_equipment_index_path %>
+
+  <%= button_to "Destroy this equipment", [:admin, @equipment], method: :delete %>
+</div>

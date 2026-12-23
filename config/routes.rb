@@ -1,10 +1,20 @@
 Rails.application.routes.draw do
-
   root "root#yo"
 
   devise_for :users, controllers: {
     registrations: "users/registrations"
   }
+
+  namespace :admin do
+    root "index"
+    resources :equipment
+    resources :locations do
+      member do 
+        patch :set_default
+      end
+    end
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

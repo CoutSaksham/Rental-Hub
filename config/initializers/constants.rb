@@ -1,0 +1,1 @@
+ADMIN_EMAIL_NUM = /\Aadmin(\d+)@rental_hub.com\z/

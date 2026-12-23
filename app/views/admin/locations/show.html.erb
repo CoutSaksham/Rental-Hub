@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @location %>
+<% if @address%>
+  <%= render partial: "/address/address", object: @address %>
+<% end %>
+<% if @location.is_default? %>
+  <p>This is the default location </p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this location", edit_admin_location_path(@location) %> |
+  <%= link_to "Back to locations", admin_locations_path %> |
+  <%= button_to "Set as default", set_default_admin_location_path, method: :patch %>
+
+  <%= button_to "Destroy this location", [ :admin, @location ], method: :delete %>
+</div>

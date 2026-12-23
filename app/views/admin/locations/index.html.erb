@@ -1,0 +1,32 @@
+<p style="color: green"><%= notice %></p>
+<% if alert.present? %>
+  <p style="color: red"><%= alert %></p>
+<% end %>
+
+<% content_for :title, "Locations" %>
+
+<h1>Locations</h1>
+
+<div id="locations">
+
+  <p> Default Location: </p>
+  <% default_location = Location.find(Setting.get("default_location")) %>
+  <%= render partial: "/address/address", object: default_location.address %>
+  <%= render default_location %>
+  <p>
+    <%= link_to "Show this location", [ :admin, default_location ] %>
+  </p>
+
+  <p> Other Locations: </p>
+  <% @locations.each do |location| %>
+    <% unless location.id == default_location.id %>
+      <%= render partial: "/address/address", object: location.address %>
+      <%= render location %>
+      <p>
+        <%= link_to "Show this location", [ :admin, location ] %>
+      </p>
+    <% end %>
+  <% end %>
+</div>
+
+<%= link_to "New location", new_admin_location_path %>
